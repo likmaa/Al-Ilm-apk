@@ -1,0 +1,60 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Reciter {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  style     String?
+  audioSrc  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  Ayah      AudioFile[]
+}
+
+model Surah {
+  id          Int      @id
+  nameArabic  String
+  nameFrench  String
+  nameEnglish String
+  numberOfAyahs Int
+  Ayahs       Ayah[]
+}
+
+model Ayah {
+  id            String   @id @default(uuid())
+  numberInSurah Int
+  textArabic    String
+  textFrench    String?
+  textEnglish   String?
+  surahId       Int
+  surah         Surah    @relation(fields: [surahId], references: [id])
+  AudioFiles    AudioFile[]
+}
+
+model AudioFile {
+  id        String   @id @default(uuid())
+  reciterId String
+  reciter   Reciter  @relation(fields: [reciterId], references: [id])
+  ayahId    String
+  ayah      Ayah     @relation(fields: [ayahId], references: [id])
+  url       String
+  duration  Int?     // in ms
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String?
+  config    Json     // Stores video design config: themes, typographies, etc.
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

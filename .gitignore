@@ -36,3 +36,18 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Expo
+.expo/
+*.jks
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-cache
+
+# Backend specific
+dist
+build
+.prisma
